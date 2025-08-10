@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="{% static 'workplace/css/owl.carousel.min.css' %}"/>
+    <link rel="stylesheet" href="{% static 'workplace/css/all.min.css' %}"/>
+    <link rel="stylesheet" href="{% static 'workplace/css/style.css' %}"/>
+
+    <style>
+     .profile-icon {
+         display: inline-block;
+         width: 40px;
+         height: 40px;
+         background-color: #b79bb6; /* Blue color */
+         color: rgb(218, 239, 85);
+         font-size: 20px;
+         font-weight: bold;
+         text-align: center;
+         
+         line-height: 40px;
+         border-radius: 50%;
+     }
+    </style>
+
+    <title> Student WorkPlace | {% block title %}{% endblock title %}</title>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-info">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <img src="{% static 'workplace/images/workplace.png' %}" width="230" height="55"/>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/">Home</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Posts
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Create Posts</a></li>
+                  <li><a class="dropdown-item" href="#">Search Posts</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#">View Posts</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white" href="#">About Us</a>
+              </li>
+              
+              <li class="nav-item">
+                <a class="nav-link text-white" href="#">Contact Us</a>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+              <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+            <ul class="navbar-nav mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="login.html">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="signup.html">Signup</a>
+                </li>
+            </ul>            
+            <ul class="navbar-nav mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="#" >
+                        <div class="profile-icon" id="profileIcon"><i class="fas fa-user-circle"></i></div> 
+                    </a>
+                </li>
+             </ul>
+          </div>
+        </div>
+      </nav>
+
+      {% block main-content %}{% endblock main-content %}
+
+      <footer>
+        Copyright : 2022 || Develop by : WorkPlace
+      </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="{% static 'workplace/js/owl.carousel.mim.js' %}"></script>
+    <script src="{% static 'workplace/js/all.mim.js' %}"></script>
+    <script src="{% static 'workplace/js/myscript.js' %}"></script>
+
+    <script> 
+        function updateProfileIcon(userName) {
+            const profileIcon = document.getElementById('profileIcon');
+            if (userName) {
+                const firstLetter = userName.charAt(0).toUpperCase();
+                profileIcon.textContent = firstLetter;
+               // profileIcon.style.backgroundColor = '#dd00ff'; // Change background color if desired
+            } else {
+                profileIcon.innerHTML = '<i class="fas fa-user-circle"></i>';
+            } 
+        }
+
+        // Simulate user login
+        const userLoggedIn = true; // Change this value to simulate login state 
+        const userName = "Aysha Doe"; // This should be fetched from user data 
+        if (userLoggedIn) { 
+            updateProfileIcon(userName); 
+        } else { 
+            updateProfileIcon(null); 
+        }
+    </script>
+</body>
+</html>
